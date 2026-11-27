@@ -1,4 +1,6 @@
-"""Simple Calculator - Version 3.0 (Added Power, Modulus & Calculation History)."""
+"""Simple Calculator - Version 4.0 (Added Square Root on Secondary Branch)."""
+
+import math
 
 
 def add(a: float, b: float) -> float:
@@ -29,9 +31,15 @@ def modulus(a: float, b: float) -> float:
     return a % b
 
 
+def square_root(a: float) -> float:
+    if a < 0:
+        raise ValueError("Cannot compute square root of a negative number.")
+    return math.sqrt(a)
+
+
 def main() -> None:
     history: list[str] = []
-    operations = {
+    binary_ops = {
         "+": add,
         "-": subtract,
         "*": multiply,
@@ -40,11 +48,11 @@ def main() -> None:
         "%": modulus,
     }
 
-    print("=== Calculator v3.0 ===")
-    print("Operations: +  -  *  /  ^  %  (type 'history' or 'exit')")
+    print("=== Calculator v4.0 ===")
+    print("Operations: +  -  *  /  ^  %  sqrt  (type 'history' or 'exit')")
 
     while True:
-        op = input("\nChoose operation (+, -, *, /, ^, %, history, exit): ").strip().lower()
+        op = input("\nChoose operation (+, -, *, /, ^, %, sqrt, history, exit): ").strip().lower()
         if op == "exit":
             print("Goodbye!")
             break
@@ -55,15 +63,21 @@ def main() -> None:
                 for item in history:
                     print(" -", item)
             continue
-        if op not in operations:
-            print("Invalid operation.")
-            continue
 
         try:
-            a = float(input("Enter first number: "))
-            b = float(input("Enter second number: "))
-            result = operations[op](a, b)
-            entry = f"{a} {op} {b} = {result}"
+            if op == "sqrt":
+                a = float(input("Enter number: "))
+                result = square_root(a)
+                entry = f"sqrt({a}) = {result}"
+            elif op in binary_ops:
+                a = float(input("Enter first number: "))
+                b = float(input("Enter second number: "))
+                result = binary_ops[op](a, b)
+                entry = f"{a} {op} {b} = {result}"
+            else:
+                print("Invalid operation.")
+                continue
+
             history.append(entry)
             print("Result:", entry)
         except ValueError as err:
