@@ -3,6 +3,7 @@
 <p align="center">
   <b>Author:</b> <code>ismailin878-cmd</code> &nbsp;|&nbsp;
   <b>Main Branch:</b> <code>main</code> &nbsp;|&nbsp;
+  <b>Secondary Branch:</b> <code>secondary</code> &nbsp;|&nbsp;
   <b>Language:</b> Python 3
 </p>
 
@@ -41,6 +42,11 @@
       <td><code>v3.0</code></td>
       <td><code>main</code></td>
       <td>Added power (<code>^</code>), modulus (<code>%</code>), interactive loop, and history</td>
+    </tr>
+    <tr>
+      <td><code>v4.0</code></td>
+      <td><code>secondary</code> &rarr; <code>main</code></td>
+      <td>Added <code>sqrt</code> (square root) operation on secondary branch and merged back into <code>main</code></td>
     </tr>
   </tbody>
 </table>
