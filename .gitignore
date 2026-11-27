@@ -1,0 +1,30 @@
+# Ignore log files
+*.log
+
+# Ignore Python bytecode and cache directories
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ignore compiled binaries
+*.class
+*.o
+*.exe
+
+# Ignore environment and secret files
+.env
+.env.local
+
+# Ignore IDE configuration folders
+.vscode/
+.idea/
+
+# Ignore build and dependency directories
+node_modules/
+dist/
+build/
+
+# Ignore OS temporary files
+.DS_Store
+Thumbs.db
+*.tmp
